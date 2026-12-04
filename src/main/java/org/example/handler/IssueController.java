@@ -4,6 +4,8 @@ import org.example.domain.IssueNotFound;
 import org.example.domain.IssueStatus;
 import org.example.persistence.IssueJdbc;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
+import org.springframework.security.core.Authentication;
 import org.springframework.web.bind.annotation.*;
 
 import jakarta.validation.Valid;
@@ -22,13 +24,9 @@ public class IssueController {
 
     @PostMapping
     public ResponseEntity<IssueResponse> create(@Valid @RequestBody CreateIssueRequest request) {
-        // 1. Создаём UUID
         UUID id = UUID.randomUUID();
-
-        // 2. Сохраняем в БД (метод из Лабы 3)
         issues.insert(id, request.businessKey(), IssueStatus.TODO.name(), request.title());
 
-        // 3. Формируем ответ
         IssueResponse response = new IssueResponse(
                 id.toString(),
                 request.businessKey(),
@@ -36,7 +34,6 @@ public class IssueController {
                 request.title()
         );
 
-        // 4. Возвращаем 201 с Location
         return ResponseEntity
                 .created(URI.create("/api/v1/issues/" + id))
                 .body(response);
@@ -48,11 +45,9 @@ public class IssueController {
         try {
             uuid = UUID.fromString(id);
         } catch (IllegalArgumentException e) {
-            // Если ID не UUID — это 400 (обработается в Advice)
             throw new IllegalArgumentException("id must be a UUID");
         }
 
-        // Читаем из БД
         var row = issues.findById(uuid)
                 .orElseThrow(() -> new IssueNotFound(id));
 
@@ -60,6 +55,46 @@ public class IssueController {
                 row.id().toString(),
                 row.businessKey(),
                 row.status(),
+                row.title()
+        );
+
+        return ResponseEntity.ok(response);
+    }
+
+    // 🔒 ЗАБЛОКИРОВАННОЕ ДЕЙСТВИЕ (доступно только SENIOR)
+    // Замени "close" на свой глагол из Лабы 1 (например, "approve", "complete")
+    @PostMapping("/{id}/close")
+    @PreAuthorize("hasRole('SENIOR')")
+    public ResponseEntity<IssueResponse> closeIssue(
+            @PathVariable String id,
+            Authentication authentication) {
+
+        UUID uuid;
+        try {
+            uuid = UUID.fromString(id);
+        } catch (IllegalArgumentException e) {
+            throw new IllegalArgumentException("id must be a UUID");
+        }
+
+        // Находим текущую задачу
+        var row = issues.findById(uuid)
+                .orElseThrow(() -> new IssueNotFound(id));
+
+        // Проверяем бизнес-правило: можно ли перейти в DONE (из Лабы 1/2)
+        // Здесь мы просто меняем статус, но в реальности надо вызвать policy
+        String newStatus = IssueStatus.DONE.name();
+
+        // Обновляем в БД (нужно добавить метод updateStatus в IssueJdbc, см. ниже)
+        issues.updateStatus(uuid, newStatus);
+
+        // Кто сделал действие (из токена, не из JSON)
+        String actor = authentication.getName();
+        System.out.println("Actor " + actor + " closed issue " + id); // Логируем (без токена)
+
+        IssueResponse response = new IssueResponse(
+                row.id().toString(),
+                row.businessKey(),
+                newStatus,
                 row.title()
         );
 
