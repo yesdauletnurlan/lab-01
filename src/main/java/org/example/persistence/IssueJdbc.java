@@ -29,6 +29,9 @@ public class IssueJdbc {
                 businessKey);
         return n == null ? 0 : n;
     }
+    public void updateStatus(UUID id, String status) {
+        jdbc.update("UPDATE issue SET status = ? WHERE id = ?", status, id);
+    }
     public Optional<IssueRow> findById(UUID id) {
         var list = jdbc.query(
                 "SELECT id, business_key, status, title FROM issue WHERE id = ?",

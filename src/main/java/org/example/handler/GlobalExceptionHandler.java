@@ -46,6 +46,11 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR)
                 .body(new ErrorResponse("INTERNAL", "unexpected error", correlationId()));
     }
+    @ExceptionHandler(UnauthenticatedException.class)
+    public ResponseEntity<ErrorResponse> handleUnauth(UnauthenticatedException ex) {
+        return ResponseEntity.status(401)
+                .body(new ErrorResponse("UNAUTHENTICATED", ex.getMessage(), correlationId()));
+    }
 
     private String correlationId() {
         return UUID.randomUUID().toString();
