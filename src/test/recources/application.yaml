@@ -1,0 +1,11 @@
+spring:
+  profiles:
+    active: dev
+
+app:
+  jwt:
+    secret: "test-secret-key-for-testing-must-be-32chars!!"
+
+logging:
+  pattern:
+    level: "%5p correlationId=%X{correlationId:-}"

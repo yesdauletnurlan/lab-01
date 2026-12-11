@@ -34,7 +34,6 @@ public class TokenService {
                 .claim("roles", roles)
                 .build();
 
-        // 👇 Явно указываем HS256
         JwsHeader headers = JwsHeader.with(org.springframework.security.oauth2.jose.jws.MacAlgorithm.HS256).build();
 
         return jwtEncoder.encode(JwtEncoderParameters.from(headers, claims)).getTokenValue();

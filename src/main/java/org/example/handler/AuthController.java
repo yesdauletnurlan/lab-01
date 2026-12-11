@@ -30,8 +30,6 @@ public class AuthController {
             String token = tokenService.generateToken(auth);
             return ResponseEntity.ok(new LoginResponse(token, "Bearer", 900));
         } catch (BadCredentialsException e) {
-            // Обрабатывается через CustomSecurityExceptionHandler? Нет — это не фильтр.
-            // Бросаем в @RestControllerAdvice (добавим ниже).
             throw new UnauthenticatedException("bad username or password");
         }
     }

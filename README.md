@@ -67,3 +67,41 @@ Arrows point inward. Domain never imports org.springframework.
 - `status` has a CHECK constraint for ('TODO', 'IN_PROGRESS', 'DONE').
 - JDBC repository (`IssueJdbc`) uses `JdbcTemplate` and `?` placeholders.
 - Duplicate business keys throw `DuplicateIssue` (unchecked) and roll back the transaction.
+## Security Rules
+
+| Action | Junior | Senior | No token |
+|---|---|---|---|
+| POST /api/v1/auth/login | anyone | anyone | allowed |
+| Create and read issue | yes | yes | 401 |
+| Locked status change (close) | 403 | yes | 401 |
+| GET /api/me | yes | yes | 401 |
+| GET /actuator/health | anyone | anyone | allowed |
+| springdoc UI and /v3/api-docs/** | anyone | anyone | allowed |
+| Anything else | 403 | 403 | 401 |
+
+## Downstream
+
+- URL: `POST {app.downstream.base-url}/check`
+- Required: yes (before status change)
+- Timeout → 503 DOWNSTREAM, row unchanged
+- 4xx → 422 DOWNSTREAM_REJECTED, row unchanged
+
+## Docker
+
+\`\`\`bash
+docker build -t jira:local .
+docker run --rm -p 8080:8080 \
+-e SPRING_PROFILES_ACTIVE=prod \
+-e CSS_DB_URL=jdbc:postgresql://host.docker.internal:5432/css \
+-e CSS_DB_USER=css \
+-e CSS_DB_PASSWORD=css \
+-e CSS_JWT_SECRET="my-super-secret-key-for-lab5-32chars!!" \
+-e APP_DOWNSTREAM_BASEURL=http://host.docker.internal:9090 \
+jira:local
+\`\`\`
+
+Health: http://localhost:8080/actuator/health → 200
+
+## CI
+
+GitHub Actions verify run: (вставь ссылку после первого зелёного запуска)

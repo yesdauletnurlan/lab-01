@@ -1,7 +1,26 @@
 spring:
   profiles:
-    active: dev
+    default: dev
+  sql:
+    init:
+      mode: always
 
-app:
-  jwt:
-    secret: "test-secret-key-for-testing-must-be-32chars!!"
+server:
+  port: ${PORT:8080}
+  error:
+    include-stacktrace: never
+    include-message: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: never
+
+logging:
+  pattern:
+    level: "%5p correlationId=%X{correlationId:-}"

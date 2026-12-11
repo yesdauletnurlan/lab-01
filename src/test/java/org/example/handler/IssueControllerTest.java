@@ -1,5 +1,6 @@
 package org.example.handler;
-
+import org.example.config.IssueService;
+import org.example.client.DownstreamClient;
 import org.example.domain.DuplicateIssue;
 import org.example.domain.IssueNotFound;
 import org.example.persistence.IssueJdbc;
@@ -32,6 +33,12 @@ class IssueControllerTest {
 
     @MockBean
     private IssueJdbc issues;
+
+    @MockBean
+    private IssueService issueService;
+
+    @MockBean
+    private DownstreamClient downstreamClient;
 
     @Test
     void createReturns201() throws Exception {

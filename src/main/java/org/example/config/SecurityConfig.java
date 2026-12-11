@@ -35,18 +35,12 @@ public class SecurityConfig {
                 .httpBasic(basic -> basic.disable())
 
                 .authorizeHttpRequests(auth -> auth
-                        // 1. Логин
                         .requestMatchers("/api/v1/auth/login").permitAll()
-                        // 2. Health
                         .requestMatchers("/actuator/health").permitAll()
-                        // 3. Статика + Swagger
                         .requestMatchers("/", "/index.html", "/style.css", "/script.js").permitAll()
                         .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
-                        // 4. Locked action (только SENIOR)
                         .requestMatchers(HttpMethod.POST, "/api/v1/issues/*/close").hasRole("SENIOR")
-                        // 5. Всё API (JUNIOR или SENIOR)
                         .requestMatchers("/api/v1/**").hasAnyRole("JUNIOR", "SENIOR")
-                        // 6. Всё остальное запрещено
                         .anyRequest().denyAll()
                 )
 
