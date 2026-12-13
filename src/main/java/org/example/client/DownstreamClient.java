@@ -16,6 +16,7 @@ public class DownstreamClient {
     private final RestClient restClient;
 
     public DownstreamClient(RestClient.Builder builder, DownstreamProperties props) {
+
         var factory = new SimpleClientHttpRequestFactory();
         factory.setConnectTimeout(props.getTimeout());
         factory.setReadTimeout(props.getTimeout());
