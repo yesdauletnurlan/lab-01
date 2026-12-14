@@ -105,3 +105,10 @@ Health: http://localhost:8080/actuator/health → 200
 ## CI
 
 GitHub Actions verify run: (вставь ссылку после первого зелёного запуска)
+
+## Public URLs
+
+- **API:** https://lab-01-wi32.onrender.com
+- **Health:** https://lab-01-wi32.onrender.com/actuator/health
+- **Swagger:** https://lab-01-wi32.onrender.com/swagger-ui.html
+- **Database created:** 2026-12-14
