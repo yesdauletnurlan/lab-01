@@ -5,3 +5,11 @@
 - Integration: timeout, correlation id, one log line
 - Delivery: Dockerfile, Actions verify, local health 200
 - Frozen: bug fixes only until the defense
+- ## Rating 2
+- REST: POST, GET, 201, 400, 404, 409
+- Security: login, two roles, 401, 403
+- Frontend: your page on the server
+- Config: dev and prod, health and info
+- Integration: timeout, correlation id, one log line
+- Delivery: Dockerfile, CI verify, CD to the server, public health 200
+- Frozen: bug fixes only until the defense
