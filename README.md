@@ -112,3 +112,5 @@ GitHub Actions verify run: (вставь ссылку после первого 
 - **Health:** https://lab-01-wi32.onrender.com/actuator/health
 - **Swagger:** https://lab-01-wi32.onrender.com/swagger-ui.html
 - **Database created:** 2026-12-14
+- ## Jira Board
+- https://narxoz-team-r34foxec.atlassian.net/jira/software/projects/DE/boards/1
