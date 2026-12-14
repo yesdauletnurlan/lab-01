@@ -1,9 +1,11 @@
 package org.example.handler;
 
 import org.example.config.IssueService;
+import org.example.domain.DuplicateIssue;
 import org.example.domain.IssueNotFound;
 import org.example.domain.IssueStatus;
 import org.example.persistence.IssueJdbc;
+import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.security.core.Authentication;
@@ -28,7 +30,11 @@ public class IssueController {
     @PostMapping
     public ResponseEntity<IssueResponse> create(@Valid @RequestBody CreateIssueRequest request) {
         UUID id = UUID.randomUUID();
-        issues.insert(id, request.businessKey(), IssueStatus.TODO.name(), request.title());
+        try {
+            issues.insert(id, request.businessKey(), IssueStatus.TODO.name(), request.title());
+        } catch (DataIntegrityViolationException e) {
+            throw new DuplicateIssue(request.businessKey());
+        }
 
         IssueResponse response = new IssueResponse(
                 id.toString(),

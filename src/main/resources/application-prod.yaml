@@ -1,3 +1,13 @@
+spring:
+  datasource:
+    url: ${CSS_DB_URL}
+    username: ${CSS_DB_USER}
+    password: ${CSS_DB_PASSWORD}
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+
 management:
   endpoints:
     web:
@@ -9,3 +19,14 @@ management:
       enabled: true
     info:
       enabled: true
+
+app:
+  downstream:
+    base-url: ${APP_DOWNSTREAM_BASEURL:http://localhost:9090}
+    timeout: 2s
+  jwt:
+    secret: ${CSS_JWT_SECRET}
+
+logging:
+  pattern:
+    level: "%5p correlationId=%X{correlationId:-}"

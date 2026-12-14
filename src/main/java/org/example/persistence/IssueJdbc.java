@@ -17,9 +17,9 @@ public class IssueJdbc {
 
     public void insert(UUID id, String businessKey, String status, String title) {
         jdbc.update("""
-            INSERT INTO issue (id, business_key, status, title)
-            VALUES (?, ?, ?, ?)
-            """, id, businessKey, status, title);
+        INSERT INTO issue (id, business_key, status, title)
+        VALUES (?, ?, ?, ?)
+        """, id, businessKey, status, title);
     }
 
     public int count(String businessKey) {
