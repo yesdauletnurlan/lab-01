@@ -2,42 +2,83 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Jira - Auth</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jira | Issue Tracker</title>
     <link rel="stylesheet" href="/style.css">
+    <!-- Подключаем шрифт Inter для современного вида -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 </head>
 <body>
-<header>
-    <h1>Jira</h1>
-    <p>Roles: <strong>junior</strong> (create/read) | <strong>senior</strong> (can close issues)</p>
-    <p>Dev users: <code>junior / password123</code> | <code>senior / password123</code></p>
+<header class="navbar">
+    <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M11.53 2L2 11.53V22H11.53L21.06 12.47V2H11.53Z" fill="#0052CC"/>
+        </svg>
+        <span>Jira Tracker</span>
+    </div>
+    <div class="user-info" id="user-info" style="display: none;">
+        <span id="display-user"></span>
+        <button id="logout-btn" class="btn btn-outline">Logout</button>
+    </div>
 </header>
 
-<main>
-    <section id="login-section">
-        <h2>Login</h2>
+<main class="container">
+    <!-- Login Section -->
+    <section id="login-section" class="card">
+        <h2>Log in to Jira</h2>
+        <p class="subtitle">Use your dev credentials to continue</p>
+
         <form id="login-form">
-            <label>Username: <input type="text" id="username" required></label>
-            <label>Password: <input type="password" id="password" required></label>
-            <button type="submit">Login</button>
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="e.g. junior" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" placeholder="password123" required>
+            </div>
+            <button type="submit" class="btn btn-primary">Login</button>
         </form>
-        <div id="login-error"></div>
+
+        <div id="login-error" class="error-msg"></div>
+
+        <div class="dev-hint">
+            <p><strong>Dev users:</strong></p>
+            <code>junior / password123</code> (read/write)<br>
+            <code>senior / password123</code> (can close issues)
+        </div>
     </section>
 
-    <section id="auth-section" style="display:none">
-        <h2>Welcome, <span id="current-user"></span></h2>
-        <p>Role: <strong id="current-role"></strong></p>
-        <p>Token expires in: <span id="expires-in"></span> seconds</p>
+    <!-- Auth Section -->
+    <section id="auth-section" style="display: none;">
+        <div class="dashboard-header">
+            <div>
+                <h2>Welcome, <span id="current-user" class="text-accent"></span></h2>
+                <p>Role: <span id="current-role" class="badge"></span></p>
+            </div>
+            <div class="token-info">Token expires in: <span id="expires-in"></span>s</div>
+        </div>
 
-        <h3>Allowed call: Create issue</h3>
-        <button id="create-btn">Create test issue</button>
-        <div id="create-result"></div>
+        <div class="grid">
+            <!-- Create Issue -->
+            <div class="card">
+                <h3>Create Issue</h3>
+                <p class="subtitle">Creates a new issue with status TODO</p>
+                <button id="create-btn" class="btn btn-primary">Create Test Issue</button>
+                <div id="create-result" class="result-box"></div>
+            </div>
 
-        <h3>Locked action: Close issue</h3>
-        <input type="text" id="close-id" placeholder="Issue UUID">
-        <button id="close-btn">Close issue</button>
-        <div id="close-result"></div>
-
-        <button id="logout-btn">Logout</button>
+            <!-- Close Issue -->
+            <div class="card">
+                <h3>Close Issue (Locked)</h3>
+                <p class="subtitle">Requires SENIOR role. Triggers downstream check.</p>
+                <div class="input-group">
+                    <input type="text" id="close-id" placeholder="Paste issue UUID here">
+                </div>
+                <button id="close-btn" class="btn btn-danger">Close Issue</button>
+                <div id="close-result" class="result-box"></div>
+            </div>
+        </div>
     </section>
 </main>
 
